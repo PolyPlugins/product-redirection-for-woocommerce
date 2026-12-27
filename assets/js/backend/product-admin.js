@@ -1,7 +1,7 @@
 const { __, _x, _n, _nx } = wp.i18n;
 
 jQuery(document).ready(function ($) {
-  var trashDisabled = true;
+  var trashDisabled = !!prfw_object.trashwarning;
 
   function prfwToggleProductFields() {
     var type = $('input[name="enable_prfw"]:checked').val();

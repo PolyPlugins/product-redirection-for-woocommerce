@@ -27,7 +27,7 @@ if (post_password_required()) {
   return;
 }
 ?>
-<div id="product-<?php get_the_ID(); ?>">
+<div id="product-<?php the_ID(); ?>">
   <?php
   // Wordpress notices stay in between pages so lets call our custom static method.
   Utils::woocommerce_notice(get_post_meta(get_the_ID(), 'page_prfw', true));

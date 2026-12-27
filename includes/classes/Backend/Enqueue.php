@@ -88,12 +88,14 @@ class Enqueue {
     if ($screen->post_type == 'product' && is_admin()) {
       $status             = get_query_var('post_status');
       $trash_disable_prfw = get_option('trash_disable_prfw') ? false : true;
+      $trash_warning_prfw = get_option('trash_warning_prfw') ? true : false;
 
       wp_enqueue_script('product-admin-prfw', plugins_url('/assets/js/backend/product-admin.js', $this->plugin), array('jquery'), $this->version, true);
       wp_localize_script('product-admin-prfw', 'prfw_object',
         array(
           'siteurl'      => get_option('siteurl'),
           'trashdisable' => $trash_disable_prfw,
+          'trashwarning' => $trash_warning_prfw,
           'poststatus'   => $status
         )
       );
