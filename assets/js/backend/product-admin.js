@@ -56,7 +56,7 @@ jQuery(document).ready(function ($) {
   // Edit product deletion handling
   $("#delete-action .submitdelete.deletion").on("click", function (e) {
     var url = $(this).attr("href");
-    if (trashDisabled) {
+    if (trashDisabled && !prfw_object.trashdisable) {
       e.preventDefault();
       const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
@@ -142,7 +142,7 @@ jQuery(document).ready(function ($) {
   $("#delete-action .submitdelete.deletion").on("click", function (e) {
     var url = $(this).attr("href");
     var trashCheck = getParameterByName("action", url);
-    if (trashDisabled) {
+    if (trashDisabled && !prfw_object.trashdisable) {
       e.preventDefault();
       const swalWithBootstrapButtons = Swal.mixin({
         customClass: {

@@ -116,9 +116,10 @@ class Enqueue {
   private function enqueue_dismiss_notices() {
     wp_enqueue_style('product-admin-prfw', plugins_url('/assets/css/backend/product-admin.css', $this->plugin), array(), $this->version, false);
     wp_enqueue_script('dismiss-notices-prfw', plugins_url('/assets/js/backend/dismiss-notices.js', $this->plugin), array('jquery'), $this->version, true);
+    // Use a separate object name so this does not overwrite product admin trash settings.
     wp_localize_script(
       'dismiss-notices-prfw',
-      'prfw_object',
+      'prfw_dismiss_object',
       array(
         'ajax_url' => admin_url('admin-ajax.php'),
         'nonce'    => wp_create_nonce('prfw_dismiss_notice_nonce')
