@@ -119,7 +119,9 @@ class Edit {
               <span class="input-text-wrap">
                 <select name="enable_prfw">
                   <option value="Disabled"><?php esc_html_e('Disabled', 'product-redirection-for-woocommerce'); ?></option>
+                  <option value="Notice"><?php esc_html_e('Notice', 'product-redirection-for-woocommerce'); ?></option>
                   <option value="Redirect"><?php esc_html_e('Redirect', 'product-redirection-for-woocommerce'); ?></option>
+                  <option value="Landing Page"><?php esc_html_e('Landing Page', 'product-redirection-for-woocommerce'); ?></option>
                 </select>
               </span>
             </label>
@@ -198,7 +200,9 @@ class Edit {
                 <select name="enable_prfw">
                   <option value="">— No Change —</option>
                   <option value="Disabled"><?php esc_html_e('Disabled', 'product-redirection-for-woocommerce'); ?></option>
+                  <option value="Notice"><?php esc_html_e('Notice', 'product-redirection-for-woocommerce'); ?></option>
                   <option value="Redirect"><?php esc_html_e('Redirect', 'product-redirection-for-woocommerce'); ?></option>
+                  <option value="Landing Page"><?php esc_html_e('Landing Page', 'product-redirection-for-woocommerce'); ?></option>
                 </select>
               </span>
             </label>

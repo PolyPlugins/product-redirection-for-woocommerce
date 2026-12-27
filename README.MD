@@ -5,15 +5,12 @@ Deleting products without any redirects can result in a negative impact on your 
 
 [Demo Video](https://youtu.be/WCCaI83Bw5c)
 
-## Free Version
+## Features
 
 * Notice in product manager to not delete products
 * Option in product to redirect to parent category or a custom url
 * Setting: Remove product deletion notice
 * Setting: Disable trash/delete on product manager
-
-## [Pro Version](https://www.polyplugins.com/product/product-redirection-for-woocommerce/ "Poly Plugins")
-
 * Notices on product page that the product is no longer in stock
 * Automatic out of stock product handling
 * Landing pages
@@ -65,6 +62,13 @@ Mainly to reduce the amount of time in development, but also to save resources. 
 ![Plugin settings](.wordpress-org/screenshot-3.jpg)
 
 ## Changelog
+
+### 1.3.0
+* Added: Notices on product pages
+* Added: Automatic out of stock product handling
+* Added: Landing pages
+* Added: Product recommendations
+* Removed: Pro version upsells
 
 ### 1.2.1
 * Bugfix: Notice not dismissing

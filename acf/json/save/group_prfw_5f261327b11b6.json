@@ -1,13 +1,13 @@
 {
     "key": "group_prfw_5f261327b11b6",
-    "title": "Redirection",
+    "title": "Redirection and Notices",
     "fields": [
         {
             "key": "field_5f26134156348",
             "label": "Enable",
             "name": "enable_prfw",
             "type": "button_group",
-            "instructions": "To retain SEO it is recommended to use a notice or page instead of a straight redirect. Potential customers may not understand why they were redirected and assume the website is broken, thus returning to the search engine and affecting bounce rates. Our <a href=\"https:\/\/www.polyplugins.com\/product\/product-redirection-for-woocommerce\/\" target=\"_blank\">pro version<\/a> could help solve this problem by showing the customer notices, landing pages, and out of stock recommendations.",
+            "instructions": "To retain SEO it is recommended to use a notice or page instead of a straight redirect. Potential customers may not understand why they were redirected and assume the website is broken, thus returning to the search engine and affecting bounce rates.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -17,12 +17,98 @@
             },
             "choices": {
                 "Disabled": "Disabled",
-                "Redirect": "Redirect"
+                "Notice": "Notice",
+                "Redirect": "Redirect",
+                "Landing Page": "Landing Page"
             },
             "allow_null": 0,
             "default_value": "None",
             "layout": "horizontal",
             "return_format": "value"
+        },
+        {
+            "key": "field_5f26169291449",
+            "label": "Notice",
+            "name": "notice_prfw",
+            "type": "textarea",
+            "instructions": "This sentence is purposely cut off. Default it will render as \"This product is no longer available, you can find similar products in our GLASSES category\" with GLASSES being replaced with the name and link to this current product's category.",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_5f26134156348",
+                        "operator": "==",
+                        "value": "Notice"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "This product is no longer available, you can find similar products in our",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_5f4b77ade3298",
+            "label": "Recommended Products",
+            "name": "notice_recommended_prfw",
+            "type": "button_group",
+            "instructions": "This will pull products from the parent category and display them below the notice.",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_5f26134156348",
+                        "operator": "==",
+                        "value": "Notice"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "enabled": "Enabled",
+                "disabled": "Disabled"
+            },
+            "allow_null": 0,
+            "default_value": "disabled",
+            "layout": "horizontal",
+            "return_format": "value"
+        },
+        {
+            "key": "field_5f2616db79469",
+            "label": "Page",
+            "name": "page_prfw",
+            "type": "textarea",
+            "instructions": "This is similar to a 404 page, but giving customers options for recommended products using the WooCommerce category shortcode. This should hopefully help with bounce rates if you simply can't add a notice. The logic here is if a customer comes to a 404 page from a search engine, they will return to the search engine to continue their search, thus resulting in increased bounce rates.",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_5f26134156348",
+                        "operator": "==",
+                        "value": "Landing Page"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "This product is no longer available, you can find similar products below.",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": "",
+            "new_lines": ""
         },
         {
             "key": "field_5f262d09be8dc",
@@ -149,5 +235,5 @@
     "hide_on_screen": "",
     "active": true,
     "description": "",
-    "modified": 1602078408
+    "modified": 1798358480
 }

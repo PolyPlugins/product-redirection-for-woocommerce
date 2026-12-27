@@ -105,6 +105,16 @@ class Utils {
       return true;
     }
   }
+  
+  /**
+   * WooCommerce Notice
+   *
+   * @param  mixed $message
+   * @return void
+   */
+  public static function woocommerce_notice($message) {
+    printf('<div class="woocommerce-notices-wrapper"><ul class="woocommerce-error" role="alert">%1$s</ul></div>', wp_kses_post($message));
+  }
 
   /**
    * Convert Hex color to RGBA

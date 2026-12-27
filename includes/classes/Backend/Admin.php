@@ -74,7 +74,6 @@ class Admin {
         <a href="?page=product-redirection-for-woocommerce&tab=general" class="nav-tab<?php echo ($tab == 'general') ? ' nav-tab-active' : ''; ?>"><?php esc_html_e('General', 'product-redirection-for-woocommerce'); ?></a>
         <a href="?page=product-redirection-for-woocommerce&tab=out-of-stock" class="nav-tab<?php echo ($tab == 'out-of-stock') ? ' nav-tab-active' : '' ?>"><?php esc_html_e('Out of Stock', 'product-redirection-for-woocommerce'); ?></a>
         <a href="https://wordpress.org/support/plugin/product-redirection-for-woocommerce/" class="nav-tab" target="_blank"><?php esc_html_e('Support', 'product-redirection-for-woocommerce'); ?></a>
-        <a href="https://www.polyplugins.com/product/product-redirection-for-woocommerce/" class="nav-tab" target="_blank"><?php esc_html_e('Go Pro', 'product-redirection-for-woocommerce'); ?></a>
       </h2>
       <form method="post" action="<?php echo esc_url(add_query_arg('tab', $tab, admin_url('options.php'))); ?>">
         <?php
@@ -87,11 +86,7 @@ class Admin {
           // Out of Stock Settings
           settings_fields('prfw-oos-settings');
           do_settings_sections('product-redirection-for-woocommerce');
-          ?>
-          <a href="https://www.polyplugins.com/product/product-redirection-for-woocommerce/" class="button button-primary" target="_blank">
-            <?php esc_html_e("Go Pro", "product-redirection-for-woocommerce"); ?>
-          </a>
-          <?php
+          submit_button();
         } else {
           esc_html_e('This is not a valid tab.', 'product-redirection-for-woocommerce');
         }
@@ -127,6 +122,18 @@ class Admin {
       'sanitize_callback' => 'sanitize_text_field',
       'default' => __('This product is out of stock, you can find similar products in our', 'product-redirection-for-woocommerce'),
     );
+
+    $recommendation_count = array(
+      'type' => 'string',
+      'sanitize_callback' => 'intval',
+      'default' => 4,
+    );
+
+    $location = array(
+      'type' => 'string',
+      'sanitize_callback' => 'sanitize_text_field',
+      'default' => 'woocommerce_before_single_product_summary',
+    );
     // Handle tabs
     if ($tab == "general") {
       // Add Section
@@ -144,10 +151,14 @@ class Admin {
       add_settings_field('stock_notice_toggle_prfw', __('Out of Stock', 'product-redirection-for-woocommerce'), array($this, 'stock_toggle_setting'), 'product-redirection-for-woocommerce', 'prfw-oos-settings');
       add_settings_field('stock_notice_prfw', __('Out of Stock Notice', 'product-redirection-for-woocommerce'), array($this, 'stock_notice_setting'), 'product-redirection-for-woocommerce', 'prfw-oos-settings');
       add_settings_field('stock_recommendations_toggle_prfw', __('Out of Stock Recommendations', 'product-redirection-for-woocommerce'), array($this, 'stock_recommendations_toggle_setting'), 'product-redirection-for-woocommerce', 'prfw-oos-settings');
+      add_settings_field('stock_recommendations_count_prfw', __('Out of Stock Recommendations Product Count', 'product-redirection-for-woocommerce'), array($this, 'stock_recommendations_count_setting'), 'product-redirection-for-woocommerce', 'prfw-oos-settings');
+      add_settings_field('stock_recommendations_location_prfw', __('Out of Stock Recommendations Location', 'product-redirection-for-woocommerce'), array($this, 'stock_recommendations_location_setting'), 'product-redirection-for-woocommerce', 'prfw-oos-settings');
       // Save Out of Stock Settings
       register_setting('prfw-oos-settings', 'stock_notice_toggle_prfw', $checked);
       register_setting('prfw-oos-settings', 'stock_notice_prfw', $oos_notice);
       register_setting('prfw-oos-settings', 'stock_recommendations_toggle_prfw', $unchecked);
+      register_setting('prfw-oos-settings', 'stock_recommendations_count_prfw', $recommendation_count);
+      register_setting('prfw-oos-settings', 'stock_recommendations_location_prfw', $location);
     }
   }
   
@@ -182,7 +193,7 @@ class Admin {
    */
   public function stock_toggle_setting() {
     ?>
-    <input type="checkbox" name="stock_notice_toggle_prfw" id="stock_notice_toggle_prfw" value="1" <?php checked(1, get_option('stock_notice_toggle_prfw'), true); ?> disabled />
+    <input type="checkbox" name="stock_notice_toggle_prfw" id="stock_notice_toggle_prfw" value="1" <?php checked(1, get_option('stock_notice_toggle_prfw'), true); ?> />
     <?php esc_html_e('This will enable handling for out of stock products.', 'product-redirection-for-woocommerce'); ?>
     <?php
   }
@@ -194,8 +205,44 @@ class Admin {
    */
   public function stock_recommendations_toggle_setting() {
     ?>
-    <input type="checkbox" name="stock_recommendations_toggle_prfw" id="stock_recommendations_toggle_prfw" value="1" <?php checked(1, get_option('stock_recommendations_toggle_prfw'), true); ?> disabled />
+    <input type="checkbox" name="stock_recommendations_toggle_prfw" id="stock_recommendations_toggle_prfw" value="1" <?php checked(1, get_option('stock_recommendations_toggle_prfw'), true); ?> />
     <?php esc_html_e('This uses WooCommerce Product Shortcode to display products from the parent category for out of stock products.', 'product-redirection-for-woocommerce'); ?>
+    <?php
+  }
+  
+  /**
+   * Stock recommendations count setting
+   *
+   * @return void
+   */
+  public function stock_recommendations_count_setting() {
+    ?>
+    <input type="number" name="stock_recommendations_count_prfw" id="stock_recommendations_count_prfw" value="<?php echo esc_html(get_option('stock_recommendations_count_prfw')); ?>" />
+    <?php esc_html_e('How many recommended products do you wish to display.', 'product-redirection-for-woocommerce'); ?>
+    <?php
+  }
+  
+  /**
+   * Stock recommendations location setting
+   *
+   * @return void
+   */
+  public function stock_recommendations_location_setting() {
+    $selected = get_option('stock_recommendations_location_prfw');
+    ?>
+    <select name="stock_recommendations_location_prfw" id="stock_recommendations_location_prfw">
+      <option value="woocommerce_before_single_product" <?php echo ($selected == 'woocommerce_before_single_product') ? 'selected' : ''; ?>><?php esc_html_e('Before Product', 'product-redirection-for-woocommerce'); ?></option>
+      <option value="woocommerce_before_single_product_summary" <?php echo ($selected == 'woocommerce_before_single_product_summary') ? 'selected' : ''; ?>><?php esc_html_e('Before Product Summary', 'product-redirection-for-woocommerce'); ?></option>
+      <option value="woocommerce_single_product_summary" <?php echo ($selected == 'woocommerce_single_product_summary') ? 'selected' : ''; ?>><?php esc_html_e('Product Summary', 'product-redirection-for-woocommerce'); ?></option>
+      <option value="woocommerce_before_add_to_cart_form" <?php echo ($selected == 'woocommerce_before_add_to_cart_form') ? 'selected' : ''; ?>><?php esc_html_e('Before Add to Cart Form', 'product-redirection-for-woocommerce'); ?></option>
+      <option value="woocommerce_after_add_to_cart_quantity" <?php echo ($selected == 'woocommerce_after_add_to_cart_quantity') ? 'selected' : ''; ?>><?php esc_html_e('Before Add to Cart Button', 'product-redirection-for-woocommerce'); ?></option>
+      <option value="woocommerce_after_add_to_cart_button" <?php echo ($selected == 'woocommerce_after_add_to_cart_button') ? 'selected' : ''; ?>><?php esc_html_e('After Add to Cart Button', 'product-redirection-for-woocommerce'); ?></option>
+      <option value="woocommerce_after_add_to_cart_form" <?php echo ($selected == 'woocommerce_after_add_to_cart_form') ? 'selected' : ''; ?>><?php esc_html_e('After Add to Cart Form', 'product-redirection-for-woocommerce'); ?></option>
+      <option value="woocommerce_after_single_product_summary" <?php echo ($selected == 'woocommerce_after_single_product_summary') ? 'selected' : ''; ?>><?php esc_html_e('After Product Summary', 'product-redirection-for-woocommerce'); ?></option>
+      <option value="woocommerce_product_thumbnails" <?php echo ($selected == 'woocommerce_product_thumbnails') ? 'selected' : ''; ?>><?php esc_html_e('After Product Thumbnails', 'product-redirection-for-woocommerce'); ?></option>
+    </select>
+    <br>
+    <?php esc_html_e('Choose the hook you want the Product Recommendations to use.', 'product-redirection-for-woocommerce'); ?>
     <?php
   }
   
@@ -205,11 +252,10 @@ class Admin {
    * @return void
    */
   public function stock_notice_setting() {
-    $option = get_option('stock_notice_prfw');
     ?>
-    <textarea name="stock_notice_prfw" id="stock_notice_prfw" rows="7" cols="50" disabled><?php esc_html($option); ?></textarea>
+    <textarea name="stock_notice_prfw" id="stock_notice_prfw" rows="7" cols="50"><?php echo esc_html(get_option('stock_notice_prfw')); ?></textarea>
     <p><?php esc_html_e('This notice will display for out of stock products. The end is completed by PRFW.', 'product-redirection-for-woocommerce'); ?></p>
-    <p><?php esc_html_e('Example: This product is out of stock, you can find similar products in our Glasses category', 'product-redirection-for-woocommerce'); ?>.</p>
+    <p><?php esc_html_e('Example: This product is out of stock, you can find similar products in our Glasses category.', 'product-redirection-for-woocommerce'); ?></p>
     <?php
   }
   
@@ -221,8 +267,7 @@ class Admin {
    */
   public function plugin_action_links_prfw($links) {
     $settings_cta = '<a href="' . admin_url('/admin.php?page=product-redirection-for-woocommerce') . '" style="color: orange; font-weight: 700;">' . __("Settings", "product-redirection-for-woocommerce") . '</a>';
-    $pro_cta = '<a href="https://www.polyplugins.com/product/product-redirection-for-woocommerce/" style="color: green; font-weight: 700;" target="_blank">' . __("Go Pro", "product-redirection-for-woocommerce") . '</a>';
-    array_unshift($links, $settings_cta, $pro_cta);
+    array_unshift($links, $settings_cta);
     return $links;
   }
   

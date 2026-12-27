@@ -2,7 +2,7 @@
 Contributors: polyplugins
 Tags: woocommerce, woocommerce redirect, woocommerce redirection, seo, search engine optimization
 Tested up to: 6.8
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 Requires PHP: 5.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -15,15 +15,10 @@ Instead of deleting products which is bad for SEO, redirect them to their parent
 
 Deleting products without any redirects can result in a negative impact on your Search Engine Optimization or SEO. To prevent product deletion a notice is displayed on clicking trash to inform that they should be redirecting.
 
-Free Version:
-
 * Notice in product manager to not delete products
 * Option in product to redirect to parent category or a custom url
 * Setting: Remove product deletion notice
 * Setting: Disable trash/delete on product manager
-
-[Pro Version](https://www.polyplugins.com/product/product-redirection-for-woocommerce/ "Poly Plugins")
-
 * Notices on product page that the product is no longer in stock
 * Automatic out of stock product handling
 * Landing pages
@@ -74,6 +69,13 @@ Mainly to reduce the amount of time in development, but also to save resources. 
 3. Plugin settings
 
 == Changelog ==
+
+= 1.3.0 =
+* Added: Notices on product pages
+* Added: Automatic out of stock product handling
+* Added: Landing pages
+* Added: Product recommendations
+* Removed: Pro version upsells
 
 = 1.2.1 =
 * Bugfix: Notice not dismissing

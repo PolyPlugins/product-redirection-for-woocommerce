@@ -1,8 +1,14 @@
 # Update Checklist
-[ ] Check Pro
-[ ] Update Readme
 [ ] Update Screenshots
 [ ] Plugin Scan
+
+# Done
+[X] Check Pro
+[X] Update Readme
+
+# 1.3.0
+[X] Add former Pro features to the free plugin
+[X] Remove Go Pro upsells
 
 # 1.2.0
 [X] Add quick edit capabilities

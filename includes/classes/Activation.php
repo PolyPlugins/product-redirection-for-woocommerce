@@ -26,7 +26,11 @@ class Activation {
       
       add_option('trash_warning_prfw', 1);
       add_option('trash_disable_prfw', 1);
+      add_option('stock_notice_toggle_prfw');
       add_option('stock_notice_prfw', wp_kses_post($oos_notice));
+      add_option('stock_recommendations_toggle_prfw');
+      add_option('stock_recommendations_count_prfw', 4);
+      add_option('stock_recommendations_location_prfw', 'woocommerce_before_single_product_summary');
     } else {
       deactivate_plugins(plugin_basename( __FILE__ ));
 
