@@ -2,10 +2,12 @@
 
 namespace PolyPlugins\Product_Redirection_For_WooCommerce;
 
-use PolyPlugins\Product_Redirection_For_WooCommerce\Backend\ACF;
+if (!defined('ABSPATH')) exit;
+
 use PolyPlugins\Product_Redirection_For_WooCommerce\Backend\Admin;
 use PolyPlugins\Product_Redirection_For_WooCommerce\Backend\Enqueue;
 use PolyPlugins\Product_Redirection_For_WooCommerce\Backend\Edit;
+use PolyPlugins\Product_Redirection_For_WooCommerce\Backend\Fields;
 use PolyPlugins\Product_Redirection_For_WooCommerce\Backend\Trash;
 use PolyPlugins\Product_Redirection_For_WooCommerce\Backend\Notices;
 
@@ -51,7 +53,7 @@ class Backend_Loader {
   public function init() {
     $this->load_enqueue();
     $this->load_settings();
-    $this->load_acf();
+    $this->load_fields();
     $this->load_edit();
     $this->load_trash();
     $this->load_notices();
@@ -78,13 +80,13 @@ class Backend_Loader {
   }
   
   /**
-   * Load ACF
+   * Load product fields
    *
    * @return void
    */
-  public function load_acf() {
-    $acf = new ACF($this->plugin, $this->version, $this->plugin_dir);
-    $acf->init();
+  public function load_fields() {
+    $fields = new Fields($this->plugin, $this->version, $this->plugin_dir);
+    $fields->init();
   }
   
   /**

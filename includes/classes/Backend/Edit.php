@@ -2,6 +2,8 @@
 
 namespace PolyPlugins\Product_Redirection_For_WooCommerce\Backend;
 
+if (!defined('ABSPATH')) exit;
+
 class Edit {
 
   /**
@@ -73,10 +75,10 @@ class Edit {
    * @return void
    */
   public function render_columns($column, $post_id) {
-    $enable_prfw        = get_field('enable_prfw', $post_id);
-    $redirect_type_prfw = get_field('redirect_type_prfw', $post_id);
-    $redirect_to_prfw   = get_field('redirect_to_prfw', $post_id);
-    $redirect_url_prfw  = get_field('redirect_url_prfw', $post_id);
+    $enable_prfw        = get_post_meta($post_id, 'enable_prfw', true);
+    $redirect_type_prfw = get_post_meta($post_id, 'redirect_type_prfw', true);
+    $redirect_to_prfw   = get_post_meta($post_id, 'redirect_to_prfw', true);
+    $redirect_url_prfw  = get_post_meta($post_id, 'redirect_url_prfw', true);
 
     switch ($column) {
       case 'enable_prfw':
@@ -287,19 +289,19 @@ class Edit {
     }
 
     if (isset($_POST['enable_prfw'])) {
-      update_field('enable_prfw', sanitize_text_field(wp_unslash($_POST['enable_prfw'])), $post_id);
+      update_post_meta($post_id, 'enable_prfw', sanitize_text_field(wp_unslash($_POST['enable_prfw'])));
     }
 
     if (isset($_POST['redirect_type_prfw'])) {
-      update_field('redirect_type_prfw', sanitize_text_field(wp_unslash($_POST['redirect_type_prfw'])), $post_id);
+      update_post_meta($post_id, 'redirect_type_prfw', sanitize_text_field(wp_unslash($_POST['redirect_type_prfw'])));
     }
 
     if (isset($_POST['redirect_to_prfw'])) {
-      update_field('redirect_to_prfw', sanitize_text_field(wp_unslash($_POST['redirect_to_prfw'])), $post_id);
+      update_post_meta($post_id, 'redirect_to_prfw', sanitize_text_field(wp_unslash($_POST['redirect_to_prfw'])));
     }
     
     if (isset($_POST['redirect_url_prfw'])) {
-      update_field('redirect_url_prfw', sanitize_url(wp_unslash($_POST['redirect_url_prfw'])), $post_id);
+      update_post_meta($post_id, 'redirect_url_prfw', sanitize_url(wp_unslash($_POST['redirect_url_prfw'])));
     }
   }
   
@@ -328,22 +330,22 @@ class Edit {
     $enable_prfw        = isset($_REQUEST['enable_prfw']) ? sanitize_text_field(wp_unslash($_REQUEST['enable_prfw'])) : '';
     $redirect_type_prfw = isset($_REQUEST['redirect_type_prfw']) ? sanitize_text_field(wp_unslash($_REQUEST['redirect_type_prfw'])) : '';
     $redirect_to_prfw   = isset($_REQUEST['redirect_to_prfw']) ? sanitize_text_field(wp_unslash($_REQUEST['redirect_to_prfw'])) : '';
-    $redirect_url_prfw  = isset($_REQUEST['redirect_url_prfw']) ? sanitize_text_field(wp_unslash($_REQUEST['redirect_url_prfw'])) : '';
+    $redirect_url_prfw  = isset($_REQUEST['redirect_url_prfw']) ? sanitize_url(wp_unslash($_REQUEST['redirect_url_prfw'])) : '';
 
     if ($enable_prfw) {
-      update_field('enable_prfw', $enable_prfw, $post_id);
+      update_post_meta($post_id, 'enable_prfw', $enable_prfw);
     }
 
     if ($redirect_type_prfw) {
-      update_field('redirect_type_prfw', $redirect_type_prfw, $post_id);
+      update_post_meta($post_id, 'redirect_type_prfw', $redirect_type_prfw);
     }
 
     if ($redirect_to_prfw) {
-      update_field('redirect_to_prfw', $redirect_to_prfw, $post_id);
+      update_post_meta($post_id, 'redirect_to_prfw', $redirect_to_prfw);
     }
     
     if ($redirect_url_prfw) {
-      update_field('redirect_url_prfw', $redirect_url_prfw, $post_id);
+      update_post_meta($post_id, 'redirect_url_prfw', $redirect_url_prfw);
     }
   }
 

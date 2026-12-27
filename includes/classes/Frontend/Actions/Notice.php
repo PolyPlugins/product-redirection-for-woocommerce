@@ -2,6 +2,8 @@
 
 namespace PolyPlugins\Product_Redirection_For_WooCommerce\Frontend\Actions;
 
+if (!defined('ABSPATH')) exit;
+
 use PolyPlugins\Product_Redirection_For_WooCommerce\Utils;
 
 class Notice {
@@ -56,7 +58,7 @@ class Notice {
   {
     if (is_product()) {
       global $product;
-      $setting = get_field("enable_prfw");
+      $setting = get_post_meta(get_the_ID(), 'enable_prfw', true);
       if ($setting == "Notice") {
         $cat_exists = false;
         $get_categories = get_the_terms(get_the_ID(), 'product_cat');
@@ -75,7 +77,7 @@ class Notice {
           $term = get_term_by('id', $cat, 'product_cat');
           $cat_name = $term->name;
           $cat_url = get_term_link($cat, 'product_cat');
-          $notice = get_field("notice_prfw") . ' <strong><a href="' . $cat_url . '">' . $cat_name . '</a></strong> category.';
+          $notice = get_post_meta(get_the_ID(), 'notice_prfw', true) . ' <strong><a href="' . esc_url($cat_url) . '">' . esc_html($cat_name) . '</a></strong> category.';
           remove_action('woocommerce_after_shop_loop_item', 'woocommerce_template_loop_add_to_cart');
           remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_add_to_cart', 30);
           // Wordpress notices stay in between page loads, so lets call our custom static method.
@@ -100,7 +102,7 @@ class Notice {
           $term = get_term_by('id', $cat, 'product_cat');
           $cat_name = $term->name;
           $cat_url = get_term_link($cat, 'product_cat');
-          $notice = get_option('stock_notice_prfw') . ' <strong><a href="' . $cat_url . '">' . $cat_name . '</a></strong> category.';
+          $notice = get_option('stock_notice_prfw') . ' <strong><a href="' . esc_url($cat_url) . '">' . esc_html($cat_name) . '</a></strong> category.';
           // Wordpress notices stay in between pages so lets call our custom static method.
           Utils::woocommerce_notice($notice);
         }
@@ -123,7 +125,7 @@ class Notice {
           $term = get_term_by('id', $cat, 'product_cat');
           $cat_name = $term->name;
           $cat_url = get_term_link($cat, 'product_cat');
-          $notice = get_option('stock_notice_prfw') . ' <strong><a href="' . $cat_url . '">' . $cat_name . '</a></strong> category.';
+          $notice = get_option('stock_notice_prfw') . ' <strong><a href="' . esc_url($cat_url) . '">' . esc_html($cat_name) . '</a></strong> category.';
           $is_soldout = true;
           foreach ($product->get_available_variations() as $variation) {
             if ($variation['is_in_stock']) {
@@ -144,8 +146,8 @@ class Notice {
   {
     if (is_product()) {
       global $product;
-      $setting = get_field("enable_prfw");
-      $recommendations = get_field("notice_recommended_prfw");
+      $setting = get_post_meta(get_the_ID(), 'enable_prfw', true);
+      $recommendations = get_post_meta(get_the_ID(), 'notice_recommended_prfw', true);
       if ($setting == "Notice" && $recommendations == "enabled") {
         $cat_exists = false;
         $get_categories = get_the_terms(get_the_ID(), 'product_cat');

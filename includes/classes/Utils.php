@@ -2,6 +2,8 @@
 
 namespace PolyPlugins\Product_Redirection_For_WooCommerce;
 
+if (!defined('ABSPATH')) exit;
+
 class Utils {
 
   /**
@@ -96,8 +98,6 @@ class Utils {
    */
   public static function check_compatibility() {
     if (!in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_option('active_plugins')))) {
-      return false;
-    } else if (!class_exists('acf')) {
       return false;
     } else if (is_multisite()) {
       return false;

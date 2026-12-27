@@ -9,13 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T08:02:08+00:00\n"
+"POT-Creation-Date: 2026-12-27T09:10:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: product-redirection-for-woocommerce\n"
 
 #. Plugin Name of the plugin
 #: product-redirection-for-woocommerce.php
+#: includes/classes/Backend/Admin.php:80
 msgid "Product Redirection for WooCommerce"
 msgstr ""
 
@@ -31,6 +32,7 @@ msgstr ""
 
 #. Author of the plugin
 #: product-redirection-for-woocommerce.php
+#: includes/classes/Backend/Admin.php:330
 msgid "Poly Plugins"
 msgstr ""
 
@@ -40,8 +42,8 @@ msgid "https://www.polyplugins.com"
 msgstr ""
 
 #: includes/classes/Activation.php:25
-#: includes/classes/Backend/Admin.php:123
-#: includes/classes/Updater.php:88
+#: includes/classes/Backend/Admin.php:437
+#: includes/classes/Updater.php:90
 msgid "This product is out of stock, you can find similar products in our"
 msgstr ""
 
@@ -49,325 +51,636 @@ msgstr ""
 msgid "Product Redirection for WooCommerce failed to activate, because multisite is not currently supported. This is on our Roadmap."
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:58
-#: includes/classes/Backend/Admin.php:71
+#: includes/classes/Backend/Admin.php:60
 msgid "Product Redirection for WooCommerce Settings"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:58
+#: includes/classes/Backend/Admin.php:60
 msgid "Redirection"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:74
+#: includes/classes/Backend/Admin.php:85
+#: includes/classes/Backend/Admin.php:96
 msgid "General"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:75
-#: includes/classes/Backend/Admin.php:151
+#: includes/classes/Backend/Admin.php:86
+#: includes/classes/Backend/Admin.php:94
+msgid "Control trash warnings and product deletion."
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:88
+#: includes/classes/Backend/Admin.php:142
+msgid "Save Changes"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:92
+msgid "Settings sections"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:98
+msgid "Handle out of stock products and recommendations."
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:100
+#: includes/classes/Backend/Admin.php:117
 msgid "Out of Stock"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:76
-#: includes/classes/Backend/Admin.php:284
+#: includes/classes/Backend/Admin.php:102
+msgid "Get help, report issues, or share feedback."
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:104
+#: includes/classes/Backend/Admin.php:526
 msgid "Support"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:91
-msgid "This is not a valid tab."
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:140
-msgid "General Settings"
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:142
+#: includes/classes/Backend/Admin.php:111
 msgid "Popup"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:143
-msgid "Disable Trash / Deletion"
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:149
-msgid "Out of Stock Settings"
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:152
-msgid "Out of Stock Notice"
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:153
-msgid "Out of Stock Recommendations"
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:154
-msgid "Out of Stock Recommendations Product Count"
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:155
-msgid "Out of Stock Recommendations Location"
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:173
+#: includes/classes/Backend/Admin.php:111
 msgid "Enable the popup that displays when you click trash or delete on a product?"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:185
+#: includes/classes/Backend/Admin.php:112
+msgid "Disable Trash / Deletion"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:112
 msgid "Disable deleting products?"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:197
+#: includes/classes/Backend/Admin.php:117
 msgid "This will enable handling for out of stock products."
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:209
-msgid "This uses WooCommerce Product Shortcode to display products from the parent category for out of stock products."
+#: includes/classes/Backend/Admin.php:119
+msgid "Out of Stock Notice"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:221
-msgid "How many recommended products do you wish to display."
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:234
-msgid "Before Product"
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:235
-msgid "Before Product Summary"
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:236
-msgid "Product Summary"
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:237
-msgid "Before Add to Cart Form"
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:238
-msgid "Before Add to Cart Button"
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:239
-msgid "After Add to Cart Button"
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:240
-msgid "After Add to Cart Form"
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:241
-msgid "After Product Summary"
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:242
-msgid "After Product Thumbnails"
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:245
-msgid "Choose the hook you want the Product Recommendations to use."
-msgstr ""
-
-#: includes/classes/Backend/Admin.php:257
+#: includes/classes/Backend/Admin.php:121
 msgid "This notice will display for out of stock products. The end is completed by PRFW."
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:258
+#: includes/classes/Backend/Admin.php:122
 msgid "Example: This product is out of stock, you can find similar products in our Glasses category."
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:269
+#: includes/classes/Backend/Admin.php:124
+msgid "Out of Stock Recommendations"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:124
+msgid "This uses WooCommerce Product Shortcode to display products from the parent category for out of stock products."
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:126
+msgid "Out of Stock Recommendations Product Count"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:128
+msgid "How many recommended products do you wish to display."
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:131
+msgid "Out of Stock Recommendations Location"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:133
+msgid "Choose the hook you want the Product Recommendations to use."
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:207
+msgid "Before Product"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:208
+msgid "Before Product Summary"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:209
+msgid "Product Summary"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:210
+msgid "Before Add to Cart Form"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:211
+msgid "Before Add to Cart Button"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:212
+msgid "After Add to Cart Button"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:213
+msgid "After Add to Cart Form"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:214
+msgid "After Product Summary"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:215
+msgid "After Product Thumbnails"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:234
+msgid "How can we help?"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:235
+msgid "Get help with Product Redirection for WooCommerce, report issues, or share your feedback."
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:238
+msgid "Get Support"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:239
+msgid "Visit the WordPress support forum to ask questions or get help."
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:241
+msgid "Visit Support Forum"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:245
+msgid "Report a Bug"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:246
+msgid "Found something that isn't working as expected? Let us know."
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:248
+msgid "Report an Issue"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:252
+msgid "Request a Feature"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:253
+msgid "Have an idea to make Product Redirection for WooCommerce better?"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:255
+msgid "Share an Idea"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:261
+msgid "System Information"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:264
+msgid "Product Redirection for WooCommerce version"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:268
+msgid "WordPress version"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:272
+msgid "PHP version"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:276
+msgid "Copied"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:277
+msgid "Copy System Info"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:281
+msgid "Enjoying Product Redirection for WooCommerce?"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:282
+msgid "Rate Product Redirection for WooCommerce"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:284
+msgid "1 star"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:287
+msgid "2 stars"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:290
+msgid "3 stars"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:293
+msgid "4 stars"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:296
+msgid "5 stars"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:300
+#: includes/classes/Backend/Notices.php:91
+#: includes/classes/Backend/Notices.php:107
+msgid "Leave a Review"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:305
+msgid "We strive to provide top-notch plugins"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:306
+msgid "We'd love to try to make your experience better. Would you be willing to reach out directly to us for help?"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:309
+msgid "Not Now"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:312
+msgid "Reach Out"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:332
+msgid "Need Custom WordPress Work?"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:333
+msgid "Poly Plugins builds WordPress and WooCommerce plugins and can help with custom development, setup, and support."
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:337
+msgid "Custom WordPress and WooCommerce development"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:338
+msgid "Plugin setup and troubleshooting"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:339
+msgid "Support from a USA based team"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:342
+msgid "Contact Poly Plugins"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:346
+msgid "Based in Chattanooga, Tennessee"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:359
+msgid "Other plugins"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:361
+msgid "Explore Our Other Plugins"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:367
+msgid "Snappy Search"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:368
+msgid "A fast, lightweight search plugin powered by TNTSearch, indexing posts for near instant, accurate results."
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:370
+msgid "Near instant AJAX search results"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:371
+msgid "Indexes posts for accurate matching"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:372
+msgid "Lightweight and easy to add"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:375
+#: includes/classes/Backend/Admin.php:389
+#: includes/classes/Backend/Admin.php:403
+msgid "Check Out Plugin"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:381
+#: includes/classes/Backend/Notices.php:89
+#: includes/classes/Backend/Notices.php:105
+msgid "Maintenance Mode Made Easy"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:382
+msgid "A lightweight plugin that makes managing site downtime easy. Send 503 headers, track with Google Analytics, prevent WooCommerce orders, and more."
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:384
+msgid "Send 503 headers during downtime"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:385
+msgid "Prevent WooCommerce orders"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:386
+msgid "Toggle maintenance from the admin bar"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:395
+msgid "Sync Mautic"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:396
+msgid "Bridge Mautic with WordPress, WooCommerce, and OptinMonster, automatically tagging contacts with their purchases, categories, and brands."
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:398
+msgid "Tag contacts from WooCommerce orders"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:399
+msgid "Works with WordPress and WooCommerce"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:400
+msgid "Collect leads with OptinMonster or a shortcode"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:410
+msgid "Show Snappy Search"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:411
+msgid "Show Maintenance Mode Made Easy"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:412
+msgid "Show Sync Mautic"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:416
+msgid "Free & Open Source · WordPress.org"
+msgstr ""
+
+#: includes/classes/Backend/Admin.php:511
 msgid "Settings"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:283
-#: includes/classes/Dependency_Loader.php:110
+#: includes/classes/Backend/Admin.php:525
+#: includes/classes/Dependency_Loader.php:100
 msgid "Roadmap"
 msgstr ""
 
-#: includes/classes/Backend/Edit.php:118
-#: includes/classes/Backend/Edit.php:198
+#: includes/classes/Backend/Edit.php:120
+#: includes/classes/Backend/Edit.php:200
 msgid "PRFW Type"
-msgstr ""
-
-#: includes/classes/Backend/Edit.php:121
-#: includes/classes/Backend/Edit.php:202
-msgid "Disabled"
-msgstr ""
-
-#: includes/classes/Backend/Edit.php:122
-#: includes/classes/Backend/Edit.php:203
-msgid "Notice"
 msgstr ""
 
 #: includes/classes/Backend/Edit.php:123
 #: includes/classes/Backend/Edit.php:204
-msgid "Redirect"
+#: includes/classes/Backend/Fields.php:113
+#: includes/classes/Backend/Fields.php:128
+msgid "Disabled"
 msgstr ""
 
 #: includes/classes/Backend/Edit.php:124
 #: includes/classes/Backend/Edit.php:205
+#: includes/classes/Backend/Fields.php:114
+#: includes/classes/Backend/Fields.php:120
+msgid "Notice"
+msgstr ""
+
+#: includes/classes/Backend/Edit.php:125
+#: includes/classes/Backend/Edit.php:206
+#: includes/classes/Backend/Fields.php:115
+msgid "Redirect"
+msgstr ""
+
+#: includes/classes/Backend/Edit.php:126
+#: includes/classes/Backend/Edit.php:207
+#: includes/classes/Backend/Fields.php:116
 msgid "Landing Page"
 msgstr ""
 
-#: includes/classes/Backend/Edit.php:137
-#: includes/classes/Backend/Edit.php:218
+#: includes/classes/Backend/Edit.php:139
+#: includes/classes/Backend/Edit.php:220
+#: includes/classes/Backend/Fields.php:138
 msgid "Redirect Type"
 msgstr ""
 
-#: includes/classes/Backend/Edit.php:140
-#: includes/classes/Backend/Edit.php:222
+#: includes/classes/Backend/Edit.php:142
+#: includes/classes/Backend/Edit.php:224
+#: includes/classes/Backend/Fields.php:140
 msgid "Permanent"
 msgstr ""
 
-#: includes/classes/Backend/Edit.php:141
-#: includes/classes/Backend/Edit.php:223
+#: includes/classes/Backend/Edit.php:143
+#: includes/classes/Backend/Edit.php:225
+#: includes/classes/Backend/Fields.php:141
 msgid "Temporary"
 msgstr ""
 
-#: includes/classes/Backend/Edit.php:154
-#: includes/classes/Backend/Edit.php:236
+#: includes/classes/Backend/Edit.php:156
+#: includes/classes/Backend/Edit.php:238
+#: includes/classes/Backend/Fields.php:146
 msgid "Redirect To"
 msgstr ""
 
-#: includes/classes/Backend/Edit.php:157
-#: includes/classes/Backend/Edit.php:240
+#: includes/classes/Backend/Edit.php:159
+#: includes/classes/Backend/Edit.php:242
+#: includes/classes/Backend/Fields.php:148
 msgid "This Product's Category"
 msgstr ""
 
-#: includes/classes/Backend/Edit.php:158
-#: includes/classes/Backend/Edit.php:241
+#: includes/classes/Backend/Edit.php:160
+#: includes/classes/Backend/Edit.php:243
+#: includes/classes/Backend/Fields.php:149
 msgid "Custom"
 msgstr ""
 
-#: includes/classes/Backend/Edit.php:171
-#: includes/classes/Backend/Edit.php:254
+#: includes/classes/Backend/Edit.php:173
+#: includes/classes/Backend/Edit.php:256
+#: includes/classes/Backend/Fields.php:153
 msgid "Redirect URL"
 msgstr ""
 
-#: includes/classes/Backend/Notices.php:82
-#: includes/classes/Backend/Notices.php:98
+#: includes/classes/Backend/Fields.php:59
+msgid "Redirection and Notices"
+msgstr ""
+
+#: includes/classes/Backend/Fields.php:87
+msgid "This product is no longer available, you can find similar products in our"
+msgstr ""
+
+#: includes/classes/Backend/Fields.php:95
+msgid "This product is no longer available, you can find similar products below."
+msgstr ""
+
+#: includes/classes/Backend/Fields.php:109
+msgid "To retain SEO it is recommended to use a notice or page instead of a straight redirect. Potential customers may not understand why they were redirected and assume the website is broken, thus returning to the search engine and affecting bounce rates."
+msgstr ""
+
+#: includes/classes/Backend/Fields.php:111
+msgid "Enable"
+msgstr ""
+
+#: includes/classes/Backend/Fields.php:122
+msgid "This sentence is purposely cut off. Default it will render as \"This product is no longer available, you can find similar products in our GLASSES category\" with GLASSES being replaced with the name and link to this current product's category."
+msgstr ""
+
+#: includes/classes/Backend/Fields.php:125
+msgid "Recommended Products"
+msgstr ""
+
+#: includes/classes/Backend/Fields.php:127
+msgid "Enabled"
+msgstr ""
+
+#: includes/classes/Backend/Fields.php:130
+msgid "This will pull products from the parent category and display them below the notice."
+msgstr ""
+
+#: includes/classes/Backend/Fields.php:133
+msgid "Page"
+msgstr ""
+
+#: includes/classes/Backend/Fields.php:135
+msgid "This is similar to a 404 page, but giving customers options for recommended products using the WooCommerce category shortcode. This should hopefully help with bounce rates if you simply can't add a notice. The logic here is if a customer comes to a 404 page from a search engine, they will return to the search engine to continue their search, thus resulting in increased bounce rates."
+msgstr ""
+
+#: includes/classes/Backend/Fields.php:143
+msgid "It is recommended to use Permanent if this product is never coming back and Temporary if the product is coming back."
+msgstr ""
+
+#: includes/classes/Backend/Notices.php:88
+#: includes/classes/Backend/Notices.php:104
 msgid "Product Redirection for WooCommerce has been updated. We've added the ability to quick and bulk edit products per request. We've also updated translations and migrated to PSR-4 standards that we use across a majority of our plugins."
 msgstr ""
 
-#: includes/classes/Backend/Notices.php:83
-#: includes/classes/Backend/Notices.php:99
+#: includes/classes/Backend/Notices.php:89
+#: includes/classes/Backend/Notices.php:105
 msgid "Speaking of plugins, we have a new free plugin if you're interested called "
 msgstr ""
 
-#: includes/classes/Backend/Notices.php:83
-#: includes/classes/Backend/Notices.php:99
-msgid "Maintenance Mode Made Easy"
-msgstr ""
-
-#: includes/classes/Backend/Notices.php:83
-#: includes/classes/Backend/Notices.php:99
+#: includes/classes/Backend/Notices.php:89
+#: includes/classes/Backend/Notices.php:105
 msgid "We've discovered a lot of the free maintenance plugins don't handle stopping WooCommerce orders during downtime and many fail to alert search engines that you're temporarily unavailable, leaving your site vulnerable to SEO issues."
 msgstr ""
 
-#: includes/classes/Backend/Notices.php:84
-#: includes/classes/Backend/Notices.php:100
+#: includes/classes/Backend/Notices.php:90
+#: includes/classes/Backend/Notices.php:106
 msgid "We know it's been a minute since the last Product Redirection for WooCommerce update, so we'd love to hear what you think."
 msgstr ""
 
-#: includes/classes/Backend/Notices.php:85
-#: includes/classes/Backend/Notices.php:101
+#: includes/classes/Backend/Notices.php:91
+#: includes/classes/Backend/Notices.php:107
 msgid "Feature Request"
 msgstr ""
 
-#: includes/classes/Backend/Notices.php:85
-#: includes/classes/Backend/Notices.php:101
-msgid "Leave a Review"
+#: includes/classes/Backend/Notices.php:120
+msgid "Pro Features Are Now Available for Free!"
 msgstr ""
 
-#: includes/classes/Dependency_Loader.php:85
-msgid "Product Redirection for WooCommerce is not running, because "
+#: includes/classes/Backend/Notices.php:121
+msgid "Thank you for your continued support. We've decided to bring the free and Pro versions of Product Redirection for WooCommerce together so we can focus on improving a single plugin while making more powerful features accessible to everyone."
 msgstr ""
 
-#: includes/classes/Dependency_Loader.php:86
-msgid "WooCommerce"
+#: includes/classes/Backend/Notices.php:122
+msgid "You now have access to previously premium features at no additional cost, including product notices, landing pages, automatic out-of-stock handling, and product recommendations."
+msgstr ""
+
+#: includes/classes/Backend/Notices.php:123
+msgid "Product Redirection for WooCommerce is no longer dependent on Advanced Custom Fields. If Advanced Custom Fields was only being used by this plugin, you can safely remove it."
+msgstr ""
+
+#: includes/classes/Backend/Notices.php:124
+msgid "Explore the updated settings and new options available on your products."
+msgstr ""
+
+#: includes/classes/Backend/Notices.php:125
+msgid "View Settings"
 msgstr ""
 
 #: includes/classes/Dependency_Loader.php:87
+msgid "Product Redirection for WooCommerce is not running, because "
+msgstr ""
+
+#: includes/classes/Dependency_Loader.php:88
+msgid "WooCommerce"
+msgstr ""
+
+#: includes/classes/Dependency_Loader.php:89
 msgid " is not installed or activated."
 msgstr ""
 
-#: includes/classes/Dependency_Loader.php:97
-msgid "Product Redirection for WooCommerce requires "
-msgstr ""
-
-#: includes/classes/Dependency_Loader.php:98
-msgid "Advanced Custom Fields"
-msgstr ""
-
 #: includes/classes/Dependency_Loader.php:99
-msgid " to run! Please install Advanced Custom Fields in order to continue using our plugin."
-msgstr ""
-
-#: includes/classes/Dependency_Loader.php:109
 msgid "Product Redirection for WooCommerce is not running, because multisite is not supported. This is planned is on our "
 msgstr ""
 
-#: includes/classes/Frontend/Actions/Redirect.php:78
-#: includes/classes/Frontend/Actions/Redirect.php:84
+#: includes/classes/Frontend/Actions/Redirect.php:80
+#: includes/classes/Frontend/Actions/Redirect.php:90
 msgid "Product Redirection For WooCommerce"
 msgstr ""
 
-#: includes/classes/Utils.php:53
+#: includes/classes/Utils.php:55
 msgid "Success"
 msgstr ""
 
-#: includes/classes/Utils.php:70
+#: includes/classes/Utils.php:72
 msgid "Error"
 msgstr ""
 
-#: js/backend/product-admin.js:19
-#: js/backend/product-admin.js:78
-#: js/backend/product-admin.js:103
+#: assets/js/backend/product-admin.js:34
+#: assets/js/backend/product-admin.js:93
+#: assets/js/backend/product-admin.js:118
 msgid "This is bad for SEO!"
 msgstr ""
 
-#: js/backend/product-admin.js:20
-#: js/backend/product-admin.js:79
-#: js/backend/product-admin.js:104
+#: assets/js/backend/product-admin.js:35
+#: assets/js/backend/product-admin.js:94
+#: assets/js/backend/product-admin.js:119
 msgid "You should redirect the product instead."
 msgstr ""
 
-#: js/backend/product-admin.js:23
-#: js/backend/product-admin.js:86
-#: js/backend/product-admin.js:107
+#: assets/js/backend/product-admin.js:38
+#: assets/js/backend/product-admin.js:101
+#: assets/js/backend/product-admin.js:122
 msgid "SHOW ME"
 msgstr ""
 
-#: js/backend/product-admin.js:24
-#: js/backend/product-admin.js:87
-#: js/backend/product-admin.js:108
+#: assets/js/backend/product-admin.js:39
+#: assets/js/backend/product-admin.js:102
+#: assets/js/backend/product-admin.js:123
 msgid "DELETE PRODUCT"
 msgstr ""
 
-#: js/backend/product-admin.js:55
-#: js/backend/product-admin.js:141
-#: js/backend/product-admin.js:154
+#: assets/js/backend/product-admin.js:70
+#: assets/js/backend/product-admin.js:156
+#: assets/js/backend/product-admin.js:169
 msgid "ERROR"
 msgstr ""
 
-#: js/backend/product-admin.js:57
-#: js/backend/product-admin.js:143
-#: js/backend/product-admin.js:156
+#: assets/js/backend/product-admin.js:72
+#: assets/js/backend/product-admin.js:158
+#: assets/js/backend/product-admin.js:171
 msgid "Deleting products is not allowed, please see the Redirection section on this page."
 msgstr ""
 
-#: js/backend/product-admin.js:81
-#: js/backend/product-admin.js:145
+#: assets/js/backend/product-admin.js:96
+#: assets/js/backend/product-admin.js:160
 msgid "Did you know you have the"
 msgstr ""
 
-#: js/backend/product-admin.js:82
-#: js/backend/product-admin.js:146
+#: assets/js/backend/product-admin.js:97
+#: assets/js/backend/product-admin.js:161
 msgid "WordPress Trash Can"
 msgstr ""
 
-#: js/backend/product-admin.js:83
-#: js/backend/product-admin.js:147
+#: assets/js/backend/product-admin.js:98
+#: assets/js/backend/product-admin.js:162
 msgid "disabled?"
 msgstr ""

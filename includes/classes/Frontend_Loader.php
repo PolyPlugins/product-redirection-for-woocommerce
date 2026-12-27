@@ -2,6 +2,8 @@
 
 namespace PolyPlugins\Product_Redirection_For_WooCommerce;
 
+if (!defined('ABSPATH')) exit;
+
 use PolyPlugins\Product_Redirection_For_WooCommerce\Frontend\Actions\Landing_Page;
 use PolyPlugins\Product_Redirection_For_WooCommerce\Frontend\Actions\Notice;
 use PolyPlugins\Product_Redirection_For_WooCommerce\Frontend\Actions\Redirect;

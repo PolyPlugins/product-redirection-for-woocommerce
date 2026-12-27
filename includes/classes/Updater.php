@@ -2,6 +2,8 @@
 
 namespace PolyPlugins\Product_Redirection_For_WooCommerce;
 
+if (!defined('ABSPATH')) exit;
+
 class Updater {
 
   /**
@@ -92,6 +94,7 @@ class Updater {
     add_option('stock_recommendations_toggle_prfw');
     add_option('stock_recommendations_count_prfw', 4);
     add_option('stock_recommendations_location_prfw', 'woocommerce_before_single_product_summary');
+    update_option('prfw_notice_dismissed_polyplugins', false);
   }
 
 }

@@ -2,6 +2,8 @@
 
 namespace PolyPlugins\Product_Redirection_For_WooCommerce\Frontend\Actions;
 
+if (!defined('ABSPATH')) exit;
+
 class Landing_Page {
 
   /**
@@ -47,7 +49,7 @@ class Landing_Page {
   
   public function landing_page_handler($template, $slug, $name) {
     if (is_product()) {
-      $setting = get_field("enable_prfw");
+      $setting = get_post_meta(get_the_ID(), 'enable_prfw', true);
       
       if ($setting == "Landing Page") {
         $product_id = get_the_ID();

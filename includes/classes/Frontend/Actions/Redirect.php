@@ -2,6 +2,8 @@
 
 namespace PolyPlugins\Product_Redirection_For_WooCommerce\Frontend\Actions;
 
+if (!defined('ABSPATH')) exit;
+
 class Redirect {
 
   /**
@@ -52,10 +54,10 @@ class Redirect {
    */
   public function redirect() {
     if (is_product()) {
-      $setting = get_field("enable_prfw");
+      $setting = get_post_meta(get_the_ID(), 'enable_prfw', true);
       if ($setting == "Redirect") {
-        $redirect_type = get_field("redirect_type_prfw");
-        $redirect_to = get_field("redirect_to_prfw");
+        $redirect_type = get_post_meta(get_the_ID(), 'redirect_type_prfw', true);
+        $redirect_to = get_post_meta(get_the_ID(), 'redirect_to_prfw', true);
         if ($redirect_to == "This Product's Category") {
           $cat_exists = false;
           $get_categories = get_the_terms(get_the_ID(), 'product_cat');
@@ -79,7 +81,11 @@ class Redirect {
           
           exit;
         } else {
-          $redirect_url = get_field("redirect_url_prfw");
+          $redirect_url = sanitize_url(get_post_meta(get_the_ID(), 'redirect_url_prfw', true));
+
+          if (empty($redirect_url)) {
+            return;
+          }
 
           wp_redirect($redirect_url, (int) $redirect_type, __('Product Redirection For WooCommerce', 'product-redirection-for-woocommerce'));
           

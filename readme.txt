@@ -1,7 +1,7 @@
 === Product Redirection for WooCommerce ===
 Contributors: polyplugins
 Tags: woocommerce, woocommerce redirect, woocommerce redirection, seo, search engine optimization
-Tested up to: 6.8
+Tested up to: 7.2
 Stable tag: 1.3.0
 Requires PHP: 5.4
 License: GPLv3
@@ -54,13 +54,9 @@ This plugin collects and stores certain data on your server to ensure proper fun
 
 Deleting products is bad for Search Engine Optimization (SEO) and setting redirects through apache can lead to a huge htaccess.
 
-= Why are fields on products not loading? =
+= Where do I set the product redirect fields? =
 
-If you have ACF installed already, you may need to sync the fields, as they are stored via json to reduce db calls. We built this around ACF to reduce development times and to prevent adding unnecessary code if you already have it installed.
-
-= Why does this use ACF? =
-
-Mainly to reduce the amount of time in development, but also to save resources. If you already have Advanced Custom Fields installed, then you don't have to worry about additional code executing on product admin pages.
+Edit the product and use the Redirection and Notices box. Existing product settings saved previously will continue to work.
 
 == Screenshots ==
 

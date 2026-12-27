@@ -2,6 +2,8 @@
 
 namespace PolyPlugins\Product_Redirection_For_WooCommerce\Frontend;
 
+if (!defined('ABSPATH')) exit;
+
 class Enqueue {
 
   /**

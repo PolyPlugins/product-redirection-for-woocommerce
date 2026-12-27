@@ -1,0 +1,108 @@
+.customSwalBtn {
+  margin-top: 15px;
+  padding: 5px 15px 10px 15px;
+  border: 0;
+  border-radius: 0.25em;
+  background: initial;
+  background-color: #47bea4;
+  color: #fff;
+  font-size: 1.0625em;
+}
+
+.customSwalBtn:not(:first-child) {
+  margin-left: 10px;
+}
+
+.notice.product-redirection-for-woocommerce,
+.notice.product-redirection-for-woocommerce.is-dismissible {
+  background-color: #000;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  padding: 15px;
+}
+
+.notice.product-redirection-for-woocommerce h2,
+.notice.product-redirection-for-woocommerce p {
+  color: #fff;
+}
+
+.notice.product-redirection-for-woocommerce h2 {
+  margin: 0 0 15px;
+  padding: 0;
+}
+
+.notice.product-redirection-for-woocommerce p {
+  margin: 0 0 15px;
+}
+
+.notice.product-redirection-for-woocommerce p:last-of-type {
+  line-height: 1;
+  margin-bottom: 0;
+}
+
+.notice.product-redirection-for-woocommerce .button,
+.notice.product-redirection-for-woocommerce .button:focus {
+  background: #47bea4;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.notice.product-redirection-for-woocommerce .button:hover {
+  background: #3ca28b;
+  border: 0;
+  color: #fff;
+}
+
+.notice.product-redirection-for-woocommerce .notice-dismiss::before,
+.notice.product-redirection-for-woocommerce .notice-dismiss:hover::before,
+.notice.product-redirection-for-woocommerce .notice-dismiss:active::before,
+.notice.product-redirection-for-woocommerce .notice-dismiss:focus::before {
+  color: #fff;
+}
+
+.prfw-product-fields__row {
+  margin: 0 0 16px;
+}
+
+.prfw-product-fields__label {
+  display: block;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.prfw-product-fields__choices label {
+  display: inline-block;
+  margin: 0 12px 6px 0;
+}
+
+.prfw-product-fields textarea,
+.prfw-product-fields input[type="url"],
+.prfw-product-fields select {
+  width: 100%;
+  max-width: 640px;
+}
+
+.prfw-product-fields__help {
+  color: #646970;
+  margin: 6px 0 0;
+}
+
+.prfw-product-fields > .prfw-product-fields__help {
+  margin: 0 0 16px;
+}
+
+.prfw-field-notice,
+.prfw-field-landing,
+.prfw-field-redirect,
+.prfw-field-redirect-url {
+  display: none;
+}
+
+.prfw-field-notice.is-visible,
+.prfw-field-landing.is-visible,
+.prfw-field-redirect.is-visible,
+.prfw-field-redirect-url.is-visible {
+  display: block;
+}

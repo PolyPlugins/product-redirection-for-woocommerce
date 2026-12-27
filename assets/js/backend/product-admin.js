@@ -2,6 +2,21 @@ const { __, _x, _n, _nx } = wp.i18n;
 
 jQuery(document).ready(function ($) {
   var trashDisabled = true;
+
+  function prfwToggleProductFields() {
+    var type = $('input[name="enable_prfw"]:checked').val();
+    var redirectTo = $('select[name="redirect_to_prfw"]').val();
+
+    $('.prfw-field-notice').toggleClass('is-visible', type === 'Notice');
+    $('.prfw-field-landing').toggleClass('is-visible', type === 'Landing Page');
+    $('.prfw-field-redirect').toggleClass('is-visible', type === 'Redirect');
+    $('.prfw-field-redirect-url').toggleClass('is-visible', type === 'Redirect' && redirectTo === 'Custom');
+  }
+
+  if ($('.prfw-product-fields').length) {
+    prfwToggleProductFields();
+    $(document).on('change', 'input[name="enable_prfw"], select[name="redirect_to_prfw"]', prfwToggleProductFields);
+  }
   // Product admin deletion handling
   $(".type-product .trash .submitdelete").on("click", function (e) {
     var url = $(this).attr("href");

@@ -30,7 +30,7 @@ if (post_password_required()) {
 <div id="product-<?php get_the_ID(); ?>">
   <?php
   // Wordpress notices stay in between pages so lets call our custom static method.
-  Utils::woocommerce_notice(get_field("page_prfw"));
+  Utils::woocommerce_notice(get_post_meta(get_the_ID(), 'page_prfw', true));
 
   // Handle out of stock products, for now this is only for simple products
   $cat_exists = false;

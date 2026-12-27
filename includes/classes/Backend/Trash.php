@@ -2,6 +2,8 @@
 
 namespace PolyPlugins\Product_Redirection_For_WooCommerce\Backend;
 
+if (!defined('ABSPATH')) exit;
+
 class Trash {
 
   /**

@@ -3,6 +3,7 @@
 [ ] Plugin Scan
 
 # Done
+[X] Migrate to new admin panel used in our other plugins
 [X] Check Pro
 [X] Update Readme
 
@@ -17,4 +18,3 @@
 [X] Migrate to PSR-4
 
 # General
-[ ] Migrate to new admin panel used in our other plugins
