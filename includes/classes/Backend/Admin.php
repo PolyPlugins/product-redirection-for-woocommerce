@@ -77,7 +77,7 @@ class Admin {
           <div class="prfw-settings__workspace">
             <div class="prfw-settings__header">
               <div class="prfw-settings__logo">
-                <img class="prfw-settings__logo-img" src="<?php echo esc_url(plugins_url('/assets/img/icon.png', $this->plugin)); ?>" alt="<?php esc_attr_e('Product Redirection for WooCommerce', 'product-redirection-for-woocommerce'); ?>" width="48" height="48" />
+                <img class="prfw-settings__logo-img" src="<?php echo esc_url(plugins_url('/assets/img/logo.png', $this->plugin)); ?>" alt="<?php esc_attr_e('Product Redirection for WooCommerce', 'product-redirection-for-woocommerce'); ?>" width="150" height="50" />
                 <img class="prfw-settings__logo-icon" src="<?php echo esc_url(plugins_url('/assets/img/icon.png', $this->plugin)); ?>" alt="" width="48" height="48" />
               </div>
               <div class="prfw-settings__heading">
@@ -326,10 +326,7 @@ class Admin {
     ?>
     <aside class="prfw-cta">
       <div class="prfw-cta__brand">
-        <div class="prfw-cta__brand-top">
-          <img class="prfw-cta__logo" src="<?php echo esc_url(plugins_url('/assets/img/logo.png', $this->plugin)); ?>" alt="<?php esc_attr_e('Poly Plugins', 'product-redirection-for-woocommerce'); ?>" width="60" />
-        </div>
-        <h2 class="prfw-cta__title"><?php esc_html_e('Need Custom WordPress Work?', 'product-redirection-for-woocommerce'); ?></h2>
+        <h2 class="prfw-cta__title"><?php esc_html_e('Need WordPress Help?', 'product-redirection-for-woocommerce'); ?></h2>
         <p class="prfw-cta__desc"><?php esc_html_e('Poly Plugins builds WordPress and WooCommerce plugins and can help with custom development, setup, and support.', 'product-redirection-for-woocommerce'); ?></p>
       </div>
       <div class="prfw-cta__body">
@@ -363,7 +360,7 @@ class Admin {
       <div class="prfw-plugins__viewport">
         <div class="prfw-plugins__track">
           <div class="prfw-plugins__slide">
-            <img class="prfw-plugins__icon" src="<?php echo esc_url(plugins_url('/assets/img/plugins/speedy-search.png', $this->plugin)); ?>" alt="" width="72" height="72" />
+            <img class="prfw-plugins__icon" src="<?php echo esc_url(plugins_url('/assets/img/plugins/snappy-search.png', $this->plugin)); ?>" alt="" width="72" height="72" />
             <h3 class="prfw-plugins__name"><?php esc_html_e('Snappy Search', 'product-redirection-for-woocommerce'); ?></h3>
             <p class="prfw-plugins__summary"><?php esc_html_e('A fast, lightweight search plugin powered by TNTSearch, indexing posts for near instant, accurate results.', 'product-redirection-for-woocommerce'); ?></p>
             <ul class="prfw-cta__benefits">
@@ -522,8 +519,8 @@ class Admin {
    */
   public function plugin_meta_links_prfw($links, $plugin_base_name) {
     if ($plugin_base_name === plugin_basename($this->plugin)) {
-      $links[] = '<a href="https://github.com/users/PolyPlugins/projects/2/" style="color: purple; font-weight: 700;" target="_blank">' . __("Roadmap", "product-redirection-for-woocommerce") . '</a>';
-      $links[] = '<a href="https://wordpress.org/support/plugin/product-redirection-for-woocommerce/" style="font-weight: 700;" target="_blank">' . __("Support", "product-redirection-for-woocommerce") . '</a>';
+      $links[] = '<a class="prfw-plugin-roadmap" href="https://github.com/users/PolyPlugins/projects/2/" target="_blank">' . __("Roadmap", "product-redirection-for-woocommerce") . '</a>';
+      $links[] = '<a class="prfw-plugin-support" href="https://wordpress.org/support/plugin/product-redirection-for-woocommerce/" target="_blank">' . __("Support", "product-redirection-for-woocommerce") . '</a>';
     }
     return $links;
   }

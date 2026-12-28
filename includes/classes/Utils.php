@@ -117,6 +117,71 @@ class Utils {
   }
 
   /**
+   * Notice and Landing Page products should not be purchasable.
+   *
+   * @param  mixed $product_id
+   * @return bool
+   */
+  public static function blocks_purchase($product_id) {
+    $product_id = absint($product_id);
+
+    if (!$product_id) {
+      return false;
+    }
+
+    $product = wc_get_product($product_id);
+
+    // Variations store the plugin setting on the parent product.
+    if ($product && $product->is_type('variation')) {
+      $product_id = $product->get_parent_id();
+    }
+
+    $setting = get_post_meta($product_id, 'enable_prfw', true);
+
+    return ($setting == 'Notice' || $setting == 'Landing Page');
+  }
+
+  /**
+   * Exclude the current product from recommendation shortcodes.
+   *
+   * @param  mixed $query_args
+   * @param  mixed $atts
+   * @param  mixed $loop_name
+   * @return array
+   */
+  public static function exclude_current_product_from_recommendations($query_args, $atts, $loop_name) {
+    if ($loop_name == 'products' && is_product()) {
+      if (!isset($query_args['post__not_in']) || !is_array($query_args['post__not_in'])) {
+        $query_args['post__not_in'] = array();
+      }
+
+      $query_args['post__not_in'][] = get_the_ID();
+    }
+
+    return $query_args;
+  }
+
+  /**
+   * Hide out of stock products from PRFW recommendation shortcodes.
+   *
+   * @param  mixed $query_args
+   * @param  mixed $atts
+   * @param  mixed $loop_name
+   * @return array
+   */
+  public static function hide_out_of_stock_from_recommendations($query_args, $atts, $loop_name) {
+    if ($loop_name == 'products') {
+      $query_args['meta_query'] = array( array(
+        'key'     => '_stock_status',
+        'value'   => 'outofstock',
+        'compare' => 'NOT LIKE',
+      ) );
+    }
+
+    return $query_args;
+  }
+
+  /**
    * Convert Hex color to RGBA
    *
    * @param  mixed $hex

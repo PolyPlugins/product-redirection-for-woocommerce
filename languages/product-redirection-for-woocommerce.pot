@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T09:10:37+00:00\n"
+"POT-Creation-Date: 2026-12-28T02:03:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: product-redirection-for-woocommerce\n"
@@ -32,7 +32,6 @@ msgstr ""
 
 #. Author of the plugin
 #: product-redirection-for-woocommerce.php
-#: includes/classes/Backend/Admin.php:330
 msgid "Poly Plugins"
 msgstr ""
 
@@ -42,7 +41,7 @@ msgid "https://www.polyplugins.com"
 msgstr ""
 
 #: includes/classes/Activation.php:25
-#: includes/classes/Backend/Admin.php:437
+#: includes/classes/Backend/Admin.php:434
 #: includes/classes/Updater.php:90
 msgid "This product is out of stock, you can find similar products in our"
 msgstr ""
@@ -92,7 +91,7 @@ msgid "Get help, report issues, or share feedback."
 msgstr ""
 
 #: includes/classes/Backend/Admin.php:104
-#: includes/classes/Backend/Admin.php:526
+#: includes/classes/Backend/Admin.php:523
 msgid "Support"
 msgstr ""
 
@@ -306,131 +305,131 @@ msgstr ""
 msgid "Reach Out"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:332
-msgid "Need Custom WordPress Work?"
+#: includes/classes/Backend/Admin.php:329
+msgid "Need WordPress Help?"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:333
+#: includes/classes/Backend/Admin.php:330
 msgid "Poly Plugins builds WordPress and WooCommerce plugins and can help with custom development, setup, and support."
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:337
+#: includes/classes/Backend/Admin.php:334
 msgid "Custom WordPress and WooCommerce development"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:338
+#: includes/classes/Backend/Admin.php:335
 msgid "Plugin setup and troubleshooting"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:339
+#: includes/classes/Backend/Admin.php:336
 msgid "Support from a USA based team"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:342
+#: includes/classes/Backend/Admin.php:339
 msgid "Contact Poly Plugins"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:346
+#: includes/classes/Backend/Admin.php:343
 msgid "Based in Chattanooga, Tennessee"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:359
+#: includes/classes/Backend/Admin.php:356
 msgid "Other plugins"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:361
+#: includes/classes/Backend/Admin.php:358
 msgid "Explore Our Other Plugins"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:367
+#: includes/classes/Backend/Admin.php:364
 msgid "Snappy Search"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:368
+#: includes/classes/Backend/Admin.php:365
 msgid "A fast, lightweight search plugin powered by TNTSearch, indexing posts for near instant, accurate results."
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:370
+#: includes/classes/Backend/Admin.php:367
 msgid "Near instant AJAX search results"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:371
+#: includes/classes/Backend/Admin.php:368
 msgid "Indexes posts for accurate matching"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:372
+#: includes/classes/Backend/Admin.php:369
 msgid "Lightweight and easy to add"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:375
-#: includes/classes/Backend/Admin.php:389
-#: includes/classes/Backend/Admin.php:403
+#: includes/classes/Backend/Admin.php:372
+#: includes/classes/Backend/Admin.php:386
+#: includes/classes/Backend/Admin.php:400
 msgid "Check Out Plugin"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:381
+#: includes/classes/Backend/Admin.php:378
 #: includes/classes/Backend/Notices.php:89
 #: includes/classes/Backend/Notices.php:105
 msgid "Maintenance Mode Made Easy"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:382
+#: includes/classes/Backend/Admin.php:379
 msgid "A lightweight plugin that makes managing site downtime easy. Send 503 headers, track with Google Analytics, prevent WooCommerce orders, and more."
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:384
+#: includes/classes/Backend/Admin.php:381
 msgid "Send 503 headers during downtime"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:385
+#: includes/classes/Backend/Admin.php:382
 msgid "Prevent WooCommerce orders"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:386
+#: includes/classes/Backend/Admin.php:383
 msgid "Toggle maintenance from the admin bar"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:395
+#: includes/classes/Backend/Admin.php:392
 msgid "Sync Mautic"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:396
+#: includes/classes/Backend/Admin.php:393
 msgid "Bridge Mautic with WordPress, WooCommerce, and OptinMonster, automatically tagging contacts with their purchases, categories, and brands."
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:398
+#: includes/classes/Backend/Admin.php:395
 msgid "Tag contacts from WooCommerce orders"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:399
+#: includes/classes/Backend/Admin.php:396
 msgid "Works with WordPress and WooCommerce"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:400
+#: includes/classes/Backend/Admin.php:397
 msgid "Collect leads with OptinMonster or a shortcode"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:410
+#: includes/classes/Backend/Admin.php:407
 msgid "Show Snappy Search"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:411
+#: includes/classes/Backend/Admin.php:408
 msgid "Show Maintenance Mode Made Easy"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:412
+#: includes/classes/Backend/Admin.php:409
 msgid "Show Sync Mautic"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:416
+#: includes/classes/Backend/Admin.php:413
 msgid "Free & Open Source · WordPress.org"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:511
+#: includes/classes/Backend/Admin.php:508
 msgid "Settings"
 msgstr ""
 
-#: includes/classes/Backend/Admin.php:525
+#: includes/classes/Backend/Admin.php:522
 #: includes/classes/Dependency_Loader.php:100
 msgid "Roadmap"
 msgstr ""

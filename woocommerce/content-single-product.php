@@ -33,22 +33,52 @@ if (post_password_required()) {
   Utils::woocommerce_notice(get_post_meta(get_the_ID(), 'page_prfw', true));
 
   // Handle out of stock products, for now this is only for simple products
+  $cat = 0;
   $cat_exists = false;
   $get_categories = get_the_terms(get_the_ID(), 'product_cat');
 
-  // Grab the parent category
-  foreach ($get_categories as $category) {
-    if ($category->parent == 0 && !$cat_exists) {
-      $cat = $category->term_id;
-      $cat_exists = true;
+  if (!empty($get_categories) && !is_wp_error($get_categories)) {
+    $default_cat = absint(get_option('default_product_cat'));
+
+    // Grab the parent category
+    foreach ($get_categories as $category) {
+      // WooCommerce keeps Uncategorized when every other category is removed.
+      if ((int) $category->term_id === $default_cat) {
+        continue;
+      }
+
+      if ($category->parent == 0 && !$cat_exists) {
+        $cat = $category->term_id;
+        $cat_exists = true;
+      }
+    }
+    
+    // Parent category isn't selected, let's choose the first in the stack
+    if (!$cat_exists) {
+      foreach ($get_categories as $category) {
+        if ((int) $category->term_id === $default_cat) {
+          continue;
+        }
+
+        $cat = $category->term_id;
+        $cat_exists = true;
+        break;
+      }
     }
   }
-  
-  // Parent category isn't selected, let's choose the first in the stack
-  if (!$cat_exists) {
-    $cat = $get_categories[0]->term_id;
+
+  $limit = absint(get_option('stock_recommendations_count_prfw'));
+  if (!$limit) {
+    $limit = 4;
   }
 
-  echo do_shortcode('[products limit="4" columns="4" category=' . $cat . ']');
+  $shortcode = '[products limit="' . $limit . '" columns="4"';
+  if ($cat) {
+    $shortcode .= ' category=' . absint($cat);
+  }
+  $shortcode .= ']';
+
+  // No category still needs recommendations, so fall back to shop products.
+  echo do_shortcode($shortcode);
   ?>
 </div>

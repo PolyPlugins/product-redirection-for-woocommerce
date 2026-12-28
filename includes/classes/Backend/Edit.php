@@ -289,7 +289,18 @@ class Edit {
     }
 
     if (isset($_POST['enable_prfw'])) {
-      update_post_meta($post_id, 'enable_prfw', sanitize_text_field(wp_unslash($_POST['enable_prfw'])));
+      $enable_prfw = sanitize_text_field(wp_unslash($_POST['enable_prfw']));
+      update_post_meta($post_id, 'enable_prfw', $enable_prfw);
+
+      // Quick edit has no landing notice field, so save the default text when it is empty.
+      if ($enable_prfw == 'Landing Page' && !get_post_meta($post_id, 'page_prfw', true)) {
+        update_post_meta($post_id, 'page_prfw', __('This product is no longer available, you can find similar products below.', 'product-redirection-for-woocommerce'));
+      }
+
+      // Quick edit has no notice field, so save the default text when it is empty.
+      if ($enable_prfw == 'Notice' && !get_post_meta($post_id, 'notice_prfw', true)) {
+        update_post_meta($post_id, 'notice_prfw', __('This product is no longer available, you can find similar products in our', 'product-redirection-for-woocommerce'));
+      }
     }
 
     if (isset($_POST['redirect_type_prfw'])) {
@@ -334,6 +345,16 @@ class Edit {
 
     if ($enable_prfw) {
       update_post_meta($post_id, 'enable_prfw', $enable_prfw);
+
+      // Bulk edit has no landing notice field, so save the default text when it is empty.
+      if ($enable_prfw == 'Landing Page' && !get_post_meta($post_id, 'page_prfw', true)) {
+        update_post_meta($post_id, 'page_prfw', __('This product is no longer available, you can find similar products below.', 'product-redirection-for-woocommerce'));
+      }
+
+      // Bulk edit has no notice field, so save the default text when it is empty.
+      if ($enable_prfw == 'Notice' && !get_post_meta($post_id, 'notice_prfw', true)) {
+        update_post_meta($post_id, 'notice_prfw', __('This product is no longer available, you can find similar products in our', 'product-redirection-for-woocommerce'));
+      }
     }
 
     if ($redirect_type_prfw) {

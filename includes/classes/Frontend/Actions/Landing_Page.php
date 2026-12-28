@@ -4,6 +4,8 @@ namespace PolyPlugins\Product_Redirection_For_WooCommerce\Frontend\Actions;
 
 if (!defined('ABSPATH')) exit;
 
+use PolyPlugins\Product_Redirection_For_WooCommerce\Utils;
+
 class Landing_Page {
 
   /**
@@ -60,6 +62,9 @@ class Landing_Page {
         // For a specific product ID and content-single-product.php template
         if (get_the_ID() == $product_id && $slug == 'content' && $name == 'single-product') {
           $template = $this->plugin_dir . '/woocommerce/' . $custom_template_name;
+          add_filter('woocommerce_shortcode_products_query', array(Utils::class, 'exclude_current_product_from_recommendations'), 10, 3);
+          // Hide out of stock products only for this landing page shortcode.
+          add_filter('woocommerce_shortcode_products_query', array(Utils::class, 'hide_out_of_stock_from_recommendations'), 10, 3);
         }
       }
     }

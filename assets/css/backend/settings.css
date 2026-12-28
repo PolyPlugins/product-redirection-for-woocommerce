@@ -67,12 +67,17 @@ body.woocommerce_page_product-redirection-for-woocommerce .error:not(.settings-e
 .prfw-settings__logo-img,
 .prfw-settings__logo-icon {
   display: block;
-  width: 48px;
-  height: 48px;
+}
+
+.prfw-settings__logo-img {
+  width: 150px;
+  height: auto;
 }
 
 .prfw-settings__logo-icon {
   display: none;
+  width: 48px;
+  height: 48px;
 }
 
 .prfw-settings__heading {
@@ -394,19 +399,6 @@ body.woocommerce_page_product-redirection-for-woocommerce .error:not(.settings-e
   color: #fff;
 }
 
-.prfw-cta__brand-top {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
-}
-
-.prfw-cta__logo {
-  display: block;
-  width: 60px;
-  height: auto;
-}
-
 .prfw-cta__title {
   margin: 0 0 8px;
   color: #fff;
@@ -501,6 +493,7 @@ body.woocommerce_page_product-redirection-for-woocommerce .error:not(.settings-e
   color: #646970;
   font-size: 13px;
   line-height: 1.4;
+  text-align: center;
 }
 
 .prfw-plugins {
@@ -692,7 +685,12 @@ body.woocommerce_page_product-redirection-for-woocommerce .error:not(.settings-e
   justify-content: center;
   gap: 8px;
   text-align: center;
-  white-space: nowrap;
+}
+
+.prfw-support__card--review .prfw-support__card-title {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .prfw-support__card-title .dashicons {
@@ -968,6 +966,20 @@ button.prfw-support__star:focus {
 .plugins .prfw-plugin-settings,
 .plugins .prfw-plugin-settings:hover,
 .plugins .prfw-plugin-settings:focus {
-  color: orange;
+  color: #F57E1F;
+  font-weight: 700;
+}
+
+.plugins .prfw-plugin-roadmap,
+.plugins .prfw-plugin-roadmap:hover,
+.plugins .prfw-plugin-roadmap:focus {
+  color: #FCD402;
+  font-weight: 700;
+}
+
+.plugins .prfw-plugin-support,
+.plugins .prfw-plugin-support:hover,
+.plugins .prfw-plugin-support:focus {
+  color: #47bea4;
   font-weight: 700;
 }
