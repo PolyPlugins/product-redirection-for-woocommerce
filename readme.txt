@@ -1,8 +1,8 @@
 === Product Redirection for WooCommerce ===
 Contributors: polyplugins
 Tags: woocommerce, woocommerce redirect, woocommerce redirection, seo, search engine optimization
-Tested up to: 6.8
-Stable tag: 1.2.1
+Tested up to: 7.2
+Stable tag: 1.3.0
 Requires PHP: 5.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -15,15 +15,10 @@ Instead of deleting products which is bad for SEO, redirect them to their parent
 
 Deleting products without any redirects can result in a negative impact on your Search Engine Optimization or SEO. To prevent product deletion a notice is displayed on clicking trash to inform that they should be redirecting.
 
-Free Version:
-
 * Notice in product manager to not delete products
 * Option in product to redirect to parent category or a custom url
 * Setting: Remove product deletion notice
 * Setting: Disable trash/delete on product manager
-
-[Pro Version](https://www.polyplugins.com/product/product-redirection-for-woocommerce/ "Poly Plugins")
-
 * Notices on product page that the product is no longer in stock
 * Automatic out of stock product handling
 * Landing pages
@@ -59,21 +54,27 @@ This plugin collects and stores certain data on your server to ensure proper fun
 
 Deleting products is bad for Search Engine Optimization (SEO) and setting redirects through apache can lead to a huge htaccess.
 
-= Why are fields on products not loading? =
+= Where do I set the product redirect fields? =
 
-If you have ACF installed already, you may need to sync the fields, as they are stored via json to reduce db calls. We built this around ACF to reduce development times and to prevent adding unnecessary code if you already have it installed.
-
-= Why does this use ACF? =
-
-Mainly to reduce the amount of time in development, but also to save resources. If you already have Advanced Custom Fields installed, then you don't have to worry about additional code executing on product admin pages.
+Edit the product and use the Redirection and Notices box. Existing product settings saved previously will continue to work.
 
 == Screenshots ==
 
 1. Set the redirects via the product.
 2. Show a notice to help prevent trashing products.
-3. Plugin settings
+3. Plugin general settings
+4. Plugin out of stock settings
 
 == Changelog ==
+
+= 1.3.0 =
+* Added: Notices on product pages
+* Added: Automatic out of stock product handling
+* Added: Landing pages
+* Added: Product recommendations
+* Removed: Pro version upsells
+* Bugfix: Trash popup
+* Bugfix: Notices not showing when no category
 
 = 1.2.1 =
 * Bugfix: Notice not dismissing

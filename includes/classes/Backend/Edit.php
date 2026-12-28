@@ -2,6 +2,8 @@
 
 namespace PolyPlugins\Product_Redirection_For_WooCommerce\Backend;
 
+if (!defined('ABSPATH')) exit;
+
 class Edit {
 
   /**
@@ -73,10 +75,10 @@ class Edit {
    * @return void
    */
   public function render_columns($column, $post_id) {
-    $enable_prfw        = get_field('enable_prfw', $post_id);
-    $redirect_type_prfw = get_field('redirect_type_prfw', $post_id);
-    $redirect_to_prfw   = get_field('redirect_to_prfw', $post_id);
-    $redirect_url_prfw  = get_field('redirect_url_prfw', $post_id);
+    $enable_prfw        = get_post_meta($post_id, 'enable_prfw', true);
+    $redirect_type_prfw = get_post_meta($post_id, 'redirect_type_prfw', true);
+    $redirect_to_prfw   = get_post_meta($post_id, 'redirect_to_prfw', true);
+    $redirect_url_prfw  = get_post_meta($post_id, 'redirect_url_prfw', true);
 
     switch ($column) {
       case 'enable_prfw':
@@ -119,7 +121,9 @@ class Edit {
               <span class="input-text-wrap">
                 <select name="enable_prfw">
                   <option value="Disabled"><?php esc_html_e('Disabled', 'product-redirection-for-woocommerce'); ?></option>
+                  <option value="Notice"><?php esc_html_e('Notice', 'product-redirection-for-woocommerce'); ?></option>
                   <option value="Redirect"><?php esc_html_e('Redirect', 'product-redirection-for-woocommerce'); ?></option>
+                  <option value="Landing Page"><?php esc_html_e('Landing Page', 'product-redirection-for-woocommerce'); ?></option>
                 </select>
               </span>
             </label>
@@ -198,7 +202,9 @@ class Edit {
                 <select name="enable_prfw">
                   <option value="">— No Change —</option>
                   <option value="Disabled"><?php esc_html_e('Disabled', 'product-redirection-for-woocommerce'); ?></option>
+                  <option value="Notice"><?php esc_html_e('Notice', 'product-redirection-for-woocommerce'); ?></option>
                   <option value="Redirect"><?php esc_html_e('Redirect', 'product-redirection-for-woocommerce'); ?></option>
+                  <option value="Landing Page"><?php esc_html_e('Landing Page', 'product-redirection-for-woocommerce'); ?></option>
                 </select>
               </span>
             </label>
@@ -283,19 +289,30 @@ class Edit {
     }
 
     if (isset($_POST['enable_prfw'])) {
-      update_field('enable_prfw', sanitize_text_field(wp_unslash($_POST['enable_prfw'])), $post_id);
+      $enable_prfw = sanitize_text_field(wp_unslash($_POST['enable_prfw']));
+      update_post_meta($post_id, 'enable_prfw', $enable_prfw);
+
+      // Quick edit has no landing notice field, so save the default text when it is empty.
+      if ($enable_prfw == 'Landing Page' && !get_post_meta($post_id, 'page_prfw', true)) {
+        update_post_meta($post_id, 'page_prfw', __('This product is no longer available, you can find similar products below.', 'product-redirection-for-woocommerce'));
+      }
+
+      // Quick edit has no notice field, so save the default text when it is empty.
+      if ($enable_prfw == 'Notice' && !get_post_meta($post_id, 'notice_prfw', true)) {
+        update_post_meta($post_id, 'notice_prfw', __('This product is no longer available, you can find similar products in our', 'product-redirection-for-woocommerce'));
+      }
     }
 
     if (isset($_POST['redirect_type_prfw'])) {
-      update_field('redirect_type_prfw', sanitize_text_field(wp_unslash($_POST['redirect_type_prfw'])), $post_id);
+      update_post_meta($post_id, 'redirect_type_prfw', sanitize_text_field(wp_unslash($_POST['redirect_type_prfw'])));
     }
 
     if (isset($_POST['redirect_to_prfw'])) {
-      update_field('redirect_to_prfw', sanitize_text_field(wp_unslash($_POST['redirect_to_prfw'])), $post_id);
+      update_post_meta($post_id, 'redirect_to_prfw', sanitize_text_field(wp_unslash($_POST['redirect_to_prfw'])));
     }
     
     if (isset($_POST['redirect_url_prfw'])) {
-      update_field('redirect_url_prfw', sanitize_url(wp_unslash($_POST['redirect_url_prfw'])), $post_id);
+      update_post_meta($post_id, 'redirect_url_prfw', sanitize_url(wp_unslash($_POST['redirect_url_prfw'])));
     }
   }
   
@@ -324,22 +341,32 @@ class Edit {
     $enable_prfw        = isset($_REQUEST['enable_prfw']) ? sanitize_text_field(wp_unslash($_REQUEST['enable_prfw'])) : '';
     $redirect_type_prfw = isset($_REQUEST['redirect_type_prfw']) ? sanitize_text_field(wp_unslash($_REQUEST['redirect_type_prfw'])) : '';
     $redirect_to_prfw   = isset($_REQUEST['redirect_to_prfw']) ? sanitize_text_field(wp_unslash($_REQUEST['redirect_to_prfw'])) : '';
-    $redirect_url_prfw  = isset($_REQUEST['redirect_url_prfw']) ? sanitize_text_field(wp_unslash($_REQUEST['redirect_url_prfw'])) : '';
+    $redirect_url_prfw  = isset($_REQUEST['redirect_url_prfw']) ? sanitize_url(wp_unslash($_REQUEST['redirect_url_prfw'])) : '';
 
     if ($enable_prfw) {
-      update_field('enable_prfw', $enable_prfw, $post_id);
+      update_post_meta($post_id, 'enable_prfw', $enable_prfw);
+
+      // Bulk edit has no landing notice field, so save the default text when it is empty.
+      if ($enable_prfw == 'Landing Page' && !get_post_meta($post_id, 'page_prfw', true)) {
+        update_post_meta($post_id, 'page_prfw', __('This product is no longer available, you can find similar products below.', 'product-redirection-for-woocommerce'));
+      }
+
+      // Bulk edit has no notice field, so save the default text when it is empty.
+      if ($enable_prfw == 'Notice' && !get_post_meta($post_id, 'notice_prfw', true)) {
+        update_post_meta($post_id, 'notice_prfw', __('This product is no longer available, you can find similar products in our', 'product-redirection-for-woocommerce'));
+      }
     }
 
     if ($redirect_type_prfw) {
-      update_field('redirect_type_prfw', $redirect_type_prfw, $post_id);
+      update_post_meta($post_id, 'redirect_type_prfw', $redirect_type_prfw);
     }
 
     if ($redirect_to_prfw) {
-      update_field('redirect_to_prfw', $redirect_to_prfw, $post_id);
+      update_post_meta($post_id, 'redirect_to_prfw', $redirect_to_prfw);
     }
     
     if ($redirect_url_prfw) {
-      update_field('redirect_url_prfw', $redirect_url_prfw, $post_id);
+      update_post_meta($post_id, 'redirect_url_prfw', $redirect_url_prfw);
     }
   }
 

@@ -2,6 +2,10 @@
 
 namespace PolyPlugins\Product_Redirection_For_WooCommerce;
 
+if (!defined('ABSPATH')) exit;
+
+use PolyPlugins\Product_Redirection_For_WooCommerce\Frontend\Actions\Landing_Page;
+use PolyPlugins\Product_Redirection_For_WooCommerce\Frontend\Actions\Notice;
 use PolyPlugins\Product_Redirection_For_WooCommerce\Frontend\Actions\Redirect;
 use PolyPlugins\Product_Redirection_For_WooCommerce\Frontend\Enqueue;
 use PolyPlugins\Product_Redirection_For_WooCommerce\Frontend\UI;
@@ -78,6 +82,8 @@ class Frontend_Loader {
    */
   public function load_actions() {
     $this->load_redirect();
+    $this->load_notice();
+    $this->load_landing_page();
   }
   
   /**
@@ -88,6 +94,26 @@ class Frontend_Loader {
   private function load_redirect() {
     $redirect = new Redirect($this->plugin, $this->version, $this->plugin_dir);
     $redirect->init();
+  }
+  
+  /**
+   * Load notice
+   *
+   * @return void
+   */
+  private function load_notice() {
+    $notice = new Notice($this->plugin, $this->version, $this->plugin_dir);
+    $notice->init();
+  }
+  
+  /**
+   * Load landing_page
+   *
+   * @return void
+   */
+  private function load_landing_page() {
+    $landing_page = new Landing_Page($this->plugin, $this->version, $this->plugin_dir);
+    $landing_page->init();
   }
   
 }

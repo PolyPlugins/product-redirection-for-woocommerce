@@ -2,6 +2,8 @@
 
 namespace PolyPlugins\Product_Redirection_For_WooCommerce;
 
+if (!defined('ABSPATH')) exit;
+
 class Dependency_Loader {
 
   /**
@@ -90,18 +92,6 @@ class Dependency_Loader {
       <?php
     }
 
-    if (!class_exists('acf')) {
-      ?>
-      <div class="notice notice-error">
-        <p>
-          <?php esc_html_e('Product Redirection for WooCommerce requires ', 'product-redirection-for-woocommerce'); ?>
-          <a href="plugin-install.php?s=Advanced%20Custom%20Fields&tab=search&type=term"><?php esc_html_e('Advanced Custom Fields', 'product-redirection-for-woocommerce'); ?></a>
-          <?php esc_html_e(' to run! Please install Advanced Custom Fields in order to continue using our plugin.', 'product-redirection-for-woocommerce' ); ?>
-        </p>
-      </div>
-      <?php
-    }
-    
     if (is_multisite()) {
       ?>
       <div class="notice notice-error">

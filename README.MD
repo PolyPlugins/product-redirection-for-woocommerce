@@ -5,15 +5,12 @@ Deleting products without any redirects can result in a negative impact on your 
 
 [Demo Video](https://youtu.be/WCCaI83Bw5c)
 
-## Free Version
+## Features
 
 * Notice in product manager to not delete products
 * Option in product to redirect to parent category or a custom url
 * Setting: Remove product deletion notice
 * Setting: Disable trash/delete on product manager
-
-## [Pro Version](https://www.polyplugins.com/product/product-redirection-for-woocommerce/ "Poly Plugins")
-
 * Notices on product page that the product is no longer in stock
 * Automatic out of stock product handling
 * Landing pages
@@ -50,21 +47,27 @@ This plugin collects and stores certain data on your server to ensure proper fun
 
 Deleting products is bad for Search Engine Optimization (SEO) and setting redirects through apache can lead to a huge htaccess.
 
-### Why are fields on products not loading?
+### Where do I set the product redirect fields?
 
-If you have ACF installed already, you may need to sync the fields, as they are stored via json to reduce db calls. We built this around ACF to reduce development times and to prevent adding unnecessary code if you already have it installed.
-
-### Why does this use ACF?
-
-Mainly to reduce the amount of time in development, but also to save resources. If you already have Advanced Custom Fields installed, then you don't have to worry about additional code executing on product admin pages.
+Edit the product and use the Redirection and Notices box. Existing product settings saved previously will continue to work.
 
 ## Screenshots
 
 ![Set the redirects via the product.](.wordpress-org/screenshot-1.jpg)
 ![Show a notice to help prevent trashing products.](.wordpress-org/screenshot-2.jpg)
-![Plugin settings](.wordpress-org/screenshot-3.jpg)
+![Plugin general settings](.wordpress-org/screenshot-3.jpg)
+![Plugin out of stock settings](.wordpress-org/screenshot-4.jpg)
 
 ## Changelog
+
+### 1.3.0
+* Added: Notices on product pages
+* Added: Automatic out of stock product handling
+* Added: Landing pages
+* Added: Product recommendations
+* Removed: Pro version upsells
+* Bugfix: Trash popup
+* Bugfix: Notices not showing when no category
 
 ### 1.2.1
 * Bugfix: Notice not dismissing

@@ -3,13 +3,13 @@
 /**
  * Plugin Name: Product Redirection for WooCommerce
  * Description: Instead of deleting products which is bad for SEO, redirect them to their parent category or a custom url.
- * Version: 1.2.1
+ * Version: 1.3.0
  * Requires at least: 6.5
  * Requires PHP: 5.4
  * Author: Poly Plugins
  * Author URI: https://www.polyplugins.com
  * Plugin URI: https://wordpress.org/plugins/product-redirection-for-woocommerce/
- * Requires Plugins: woocommerce, advanced-custom-fields
+ * Requires Plugins: woocommerce
  * Text Domain: product-redirection-for-woocommerce
  * License: GPL3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
