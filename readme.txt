@@ -62,7 +62,8 @@ Edit the product and use the Redirection and Notices box. Existing product setti
 
 1. Set the redirects via the product.
 2. Show a notice to help prevent trashing products.
-3. Plugin settings
+3. Plugin general settings
+4. Plugin out of stock settings
 
 == Changelog ==
 
@@ -72,6 +73,8 @@ Edit the product and use the Redirection and Notices box. Existing product setti
 * Added: Landing pages
 * Added: Product recommendations
 * Removed: Pro version upsells
+* Bugfix: Trash popup
+* Bugfix: Notices not showing when no category
 
 = 1.2.1 =
 * Bugfix: Notice not dismissing

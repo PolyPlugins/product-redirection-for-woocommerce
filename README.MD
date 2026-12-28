@@ -55,7 +55,8 @@ Edit the product and use the Redirection and Notices box. Existing product setti
 
 ![Set the redirects via the product.](.wordpress-org/screenshot-1.jpg)
 ![Show a notice to help prevent trashing products.](.wordpress-org/screenshot-2.jpg)
-![Plugin settings](.wordpress-org/screenshot-3.jpg)
+![Plugin general settings](.wordpress-org/screenshot-3.jpg)
+![Plugin out of stock settings](.wordpress-org/screenshot-4.jpg)
 
 ## Changelog
 
@@ -65,6 +66,8 @@ Edit the product and use the Redirection and Notices box. Existing product setti
 * Added: Landing pages
 * Added: Product recommendations
 * Removed: Pro version upsells
+* Bugfix: Trash popup
+* Bugfix: Notices not showing when no category
 
 ### 1.2.1
 * Bugfix: Notice not dismissing
